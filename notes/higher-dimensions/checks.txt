@@ -1,0 +1,17 @@
+d = 2   strict test from k = 4   harmonic bound from k = 6
+d = 3   strict test from k = 8   harmonic bound from k = 10
+d = 4   strict test from k = 12   harmonic bound from k = 14
+d = 5   strict test from k = 16   harmonic bound from k = 19
+d = 6   strict test from k = 21   harmonic bound from k = 24
+d = 7   strict test from k = 26   harmonic bound from k = 30
+d = 8   strict test from k = 32   harmonic bound from k = 36
+d = 4   k = 3   N = 34   p* = 25   A = 10   p*-B = -50/3
+d = 4   k = 4   N = 69   p* = 60   A = 115/4   p*-B = -505/16
+d = 4   k = 5   N = 125   p* = 130   A = 137/2   p*-B = -254/5
+d = 4   k = 11   N = 1364   p* = 3007   A = 1840   p*-B = -338/11
+d = 4   k = 12   N = 1819   p* = 4372   A = 10795/4   p*-B = 3751/48
+d = 4   k = 13   N = 2379   p* = 6192   A = 3850   p*-B = 3356/13
+Composition sums and diagonal slot marginals passed for 39 pairs, 17140 columns.
+Direct orbit ranks for the quartic, d = 2 through 12: [2, 4, 6, 9, 12, 16, 20, 25, 30, 36, 42]
+Band obstruction N > p* checked for 3 <= d <= 50, 2 <= k <= d.
+These finite checks do not certify the analytic estimates.

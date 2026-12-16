@@ -137,6 +137,23 @@ For $n=3$, this is the established lower bound $p^{\mathrm{Tar}}_{3,k}\ge3+\chi_
 
 **Status:** external literature result, available as an arXiv preprint; no journal-acceptance claim or independent proof audit here. Its strict subcritical nonintegrability statement does not supply endpoint divergence. The matching upper bounds and endpoint arguments indexed above remain claims of these working manuscripts.
 
+### Yuda Chen’s resolution of the continuous Tarry problem
+
+I thank **Yuda Chen** for fully resolving the continuous Tarry problem for complete Parsell–Vinogradov systems. [Corollary 1.5](https://hexagonmath.org/pdf/2612.01249v2#page=3) of Chen’s preprint [*Critical moments and the continuous Tarry problem for complete Parsell–Vinogradov systems*](https://hexagonmath.org/2612.01249v2) (Hexagon 2612.01249v2) gives the sharp convergence criterion in every dimension and degree.
+
+For $n\ge 1$ and $k\ge 2$, the critical exponent is
+
+$$
+p^{\mathrm{Tar}}_{n,k}=n+\binom{n+k}{n+1}.
+$$
+
+The cube integral belongs to $L^p$ exactly for $p>p^{\mathrm{Tar}}_{n,k}$. [Corollary 1.4](https://hexagonmath.org/pdf/2612.01249v2#page=3) also gives the weak endpoint and the leading logarithmic term of the critical moment for $k\ge 2$. The verification records below concern the three-dimensional manuscripts in this repository.
+
+Two AI-assisted notes dated 16 December 2026 discuss the methods.
+
+- [Complete affine jets in higher dimensions](notes/higher-dimensions/Tarry_Higher_Dimensions.pdf) gives the level-set argument under the sufficient condition $B_{d,k}<p_*$ defined on page 1 and a separate proof for quadratics. Here $d$ denotes the dimension. [Source and finite checks](notes/higher-dimensions/)
+- [Comparison with Chen’s proof](notes/comparison/Tarry_Proof_Comparison.pdf) identifies the common weight in the simplex grading and compares the estimates in dimension four at degrees 11 and 4. [Source and calculations](notes/comparison/)
+
 ## 6. How should verification status be read?
 
 The [public Lean source archive](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/6714b11056f950c6f662df0f296a8e1076c6eba2/formalization/README.md#L1-L9) describes **557 saved modules** with provenance. Publication of those sources is archival.

@@ -2,6 +2,8 @@
 
 These working manuscripts are shared to invite thorough discussion among professional harmonic analysts. The author does not deserve any credit for uploading them. The purpose of this upload is to encourage careful examination and discussion, rather than to declare a resolution of Tarry's problem.
 
+> I thank **Yuda Chen** for fully resolving the continuous Tarry problem for complete Parsell–Vinogradov systems. [Corollary 1.5](https://hexagonmath.org/pdf/2612.01249v2#page=3) of Chen’s preprint [*Critical moments and the continuous Tarry problem for complete Parsell–Vinogradov systems*](https://hexagonmath.org/2612.01249v2) (Hexagon 2612.01249v2) gives the sharp convergence criterion in every dimension and degree.
+
 The manuscripts concern the continuous Tarry convergence problem for the full total-degree Parsell-Vinogradov systems in three variables. The proposed critical exponent for the 3-dimensional Tarry's problem for degree $k$ is
 
 ```math
@@ -15,6 +17,15 @@ Paper I considers the case $k\ge14$, with shared estimates throughout the whole 
 [![Degree-six finite-certificate check](https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/actions/workflows/verify-degree6-normal.yml/badge.svg?branch=main)](https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/actions/workflows/verify-degree6-normal.yml)
 
 The badge reports the status of the degree-six finite-certificate checker on `main`. Human verification and complete Lean verification of the proposed Tarry convergence theorem remain pending.
+
+## Higher dimensions and comparison with Chen
+
+These two AI-assisted working notes are dated 16 December 2026.
+
+- **[Complete affine jets in higher dimensions](notes/higher-dimensions/Tarry_Higher_Dimensions.pdf)** gives a sufficient condition for the sharp exponent in higher dimensions and treats quadratics separately. In four variables the argument covers $k=2$ and $k\ge 12$. It uses Chen’s simplex grading to estimate the volume of coefficient sets. [LaTeX](notes/higher-dimensions/Tarry_Higher_Dimensions.tex) · [Finite checks](notes/higher-dimensions/check.py)
+- **[Comparison with Chen’s proof](notes/comparison/Tarry_Proof_Comparison.pdf)** identifies the simplex weight shared by the two arguments. The examples in four variables explain why Chen’s multilinear estimate covers degrees beyond the reach of the level-set bound in the first note. [LaTeX](notes/comparison/Tarry_Proof_Comparison.tex) · [Calculations](notes/comparison/compare.py)
+
+The scripts check finite calculations only. The notes do not independently verify Chen’s proof.
 
 ## Main idea of the proof
 

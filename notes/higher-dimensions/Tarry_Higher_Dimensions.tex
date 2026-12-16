@@ -1,0 +1,338 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=23pt,headsep=6.6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,booktabs,array,tabularx,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{marine}{HTML}{006762}
+\definecolor{muted}{HTML}{526879}
+\definecolor{soft}{HTML}{ECF5F4}
+\definecolor{bar}{HTML}{B8CFD1}
+\hypersetup{colorlinks=true,linkcolor=marine,urlcolor=marine,citecolor=marine,pdftitle={Complete affine jets in higher dimensions},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{ink}TARRY'S PROBLEM\quad\textcolor{marine}{COMPLETE AFFINE JETS}}
+\fancyhead[R]{\sffamily\small\color{muted}Research note\quad 16 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}HIGHER DIMENSIONS\qquad\textcolor{marine}{\footlabel}}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\quad/\quad\pageref*{lastpage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{bar}\leaders\hrule height .45pt\hfill}}
+\newcommand{\footlabel}{}
+\newcommand{\pagehead}[3]{\renewcommand{\footlabel}{#2}\phantomsection\pdfbookmark[1]{#3}{p#1}{\sffamily\bfseries\small\color{marine}#1\quad #2\par}{\sffamily\bfseries\fontsize{18.5}{22}\selectfont\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\color{ink}\fontsize{12}{15}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{\textcolor{marine}{\bfseries #1}}
+\newcommand{\notebox}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\pnote}[1]{\par\vfill{\color{bar}\hrule height .5pt}\vspace{4pt}{\footnotesize\color{muted}#1\par}}
+\newcommand{\src}[3]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/5a661c71bd718e91b71931d6e12a8edde8c57c37/Complete_Affine_Jets_#1.tex\#L#2}{#3}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\tfracb}[2]{\tfrac{#1}{#2}}
+\newcommand{\smallgap}{\vspace{2pt}}
+\newcommand{\thm}[1]{\lead{#1.}\enspace}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\raggedbottom
+\begin{document}
+\color{ink}
+\pagehead{01}{MAIN RESULT}{Complete affine jets in higher dimensions}
+Let \(Q=[0,1]^d\), \(d,k\ge2\), and \(V_{d,k}=\R[x_1,\ldots,x_d]_{\le k}/\R\), with Lebesgue measure in the nonconstant coefficients. Choose the representative with zero constant coefficient and write
+\[
+ \cI(F)=\int_Q e^{iF(x)}\,\dd x,\qquad
+ D=\binom{d+k}{d},\qquad N=D-1,\qquad
+ \chi=\binom{d+k}{d+1},\qquad p_*=\chi+d.
+\]
+The modulus is independent of this choice. We restore the constant term for interpolation, so the number of sample points is \(D\), even though \(\dim V_{d,k}=N\).
+\subh{A sufficient condition for the sharp exponent}
+For each nonnegative integer tuple \(\alpha=(\alpha_0,\ldots,\alpha_d)\) of sum \(k\), set \(r_\alpha=k-\max_i\alpha_i\). Define
+\[
+ A_{d,k}=\frac1d\sum_{|\alpha|=k} r_\alpha,\qquad
+ B_{d,k}=D+\left(1-\frac1k\right)A_{d,k}.
+\]
+\notebox{\thm{Theorem}If \(B_{d,k}<p_*\), or if \(k=2\), then for all sufficiently small \(\delta>0\),
+\[
+ \big|\{F\in V_{d,k}:|\cI(F)|>\delta\}\big|\asymp_{d,k}\delta^{-p_*}.
+\]
+Consequently \(\cI\in L^p\) exactly for \(p>p_*\), with weak \(L^{p_*}\) and divergence of the strong moment at equality. The lower bound holds for every \(d,k\ge2\).}
+With \(H_m=\sum_{j=1}^m1/j\), a sufficient condition is
+\[
+                    (k-1)(H_{d+1}-1)\ \ge\ d^2 .
+\]
+Evaluating the finite sum improves this sufficient condition. Each entry covers every integer \(k\) from the stated value onwards. Page 9 gives the arithmetic.
+\par
+\begin{tabularx}{\linewidth}{@{}Lrrrrrrr@{}}
+\toprule
+Dimension \(d\)&2&3&4&5&6&7&8\\
+\midrule
+Sufficient starting degree&4&8&12&16&21&26&32\\
+\bottomrule
+\end{tabularx}\par
+\subh{Which parts of the original method survive?}
+The affine coefficient determinant, frame count and lower-bound construction extend to every dimension. The first-exit proof extends under control of the transverse differential. Under the translation condition the orbit rank has sharp lower bound \(\lfloor(d+1)^2/4\rfloor\) for \(k\ge4\). A minimum-rank example has a nonabelian kernel already in four variables. Pages 2--4 explain the obstructions to the original classification and crossing arguments.
+\par
+For the upper bound I use a different sampling argument on a unit band of the phase. It combines the stationary-set estimate of Basu, Guo, Zhang and Zorin-Kranich, the simplex grading in Chen's preprint and a rational version of Gressman's vector fields. The proof below does not invoke Chen's claimed general theorem. This note has not been checked in Lean.
+\pnote{The scope is the continuous integral over the full coefficient space. The integer solution count and the endpoint mapping problem for arbitrary input functions are separate questions. References are on page 10.}
+\newpage
+\pagehead{02}{CHARACTERISTICS}{The first-exit argument and its limit}
+\thm{Vector version of Paper II, Lemma 7.27(i)}Let \(J\) be a compact interval, \(\gamma\in C^1(J;\R^m)\), and let \(b(y,s)\) be continuous on the corridor \(\|y-\gamma(s)\|<w(s)\), where \(w(s)\ge w_0>0\). Assume \(b\) is uniformly Lipschitz in \(y\) on the closed core of radius \(3w_0/4\) around \(\gamma\). Set
+\[
+ \alpha(s)=\gamma'(s)-b(\gamma(s),s),\qquad \|\alpha\|\le h.
+\]
+For \(y'=b(y,s)\), assume that along each flow segment strictly inside that core the initial-value differential exists and has operator norm at most \(K_0\ge1\), in either time direction. If \(z_0,z\in J\) and
+\[
+ K_0\|a-\gamma(z_0)\|\le w_0/4,\qquad K_0h|z-z_0|\le w_0/4,
+\]
+then the solution from \(a\) exists to \(z\). At every intermediate height \(s\) it satisfies
+\[
+ \|\Phi(s,z_0,a)-\gamma(s)\|
+ \le K_0\|a-\gamma(z_0)\|+K_0\int_{\min(z_0,s)}^{\max(z_0,s)}\|\alpha(u)\|\,\dd u
+ \le w_0/2.
+\]
+\thm{Proof}Project \(y-\gamma(s)\) onto the closed ball of radius \(3w_0/4\) before adding back \(\gamma(s)\) and evaluating \(b\). The projection is nonexpansive and the core is compact. Thus the extended field is bounded by some \(T\) and uniformly Lipschitz in \(y\), so its flow exists on \(J\) for all initial values. Also \(\|\gamma'\|\le T+h\).
+\par
+Induct on the allowed elapsed distance, in steps of \(\varepsilon=(w_0/8)/(2T+h+1)\), simultaneously for all triples satisfying the two bounds. At distance zero the deviation is at most \(w_0/4\). Cut off a final interval of length at most \(\varepsilon\). The new deviation is at most \(w_0/2+(2T+h)\varepsilon\le5w_0/8\). This applies to all intermediate endpoints, to all starts \((\gamma(u),u)\) between \(z_0\) and \(z\), and to the whole line segment of initial values from \(\gamma(z_0)\) to \(a\).
+\par
+These trajectories now solve the original equation strictly inside the core. By continuous dependence the same is true for nearby initial values. For a small increment \(v\), the flow law gives
+\[
+ \Phi(z,u+v,\gamma(u+v))=\Phi(z,u,\Phi(u,u+v,\gamma(u+v))).
+\]
+The inner value is \(\gamma(u)+v\alpha(u)+o(|v|)\) by continuity of the field and the integral equation. Differentiating at \(v=0\) gives
+\[
+ \frac{\dd}{\dd u}\Phi(z,u,\gamma(u))=D_a\Phi(z,u,\gamma(u))\,\alpha(u).
+\]
+Both curves have bounded derivatives and are Lipschitz. Integrate in \(u\) and along the initial-value segment. Each term is at most \(w_0/4\), restoring the bound without iterating \(K_0\).\finish
+\subh{Two obstructions when \(m=2\)}
+For \(C^1\) fields it suffices that \(\int\|\tfrac12(D_yb+D_yb^\top)\|_{\op}\,\dd s\le\log K_0\) on each contained segment in increasing time. The integrand bounds \(|(\log\|v\|)'|\) for every nonzero solution of the variational equation.
+\par
+The flow of \(b=(y_1,-y_2)\) has determinant one, yet its derivative has norm \(e^{|t|}\) over elapsed time \(t\). With zero midline and \(a=(w_0/4,0)\) it reaches the boundary at \(t=\log4\).
+\par
+For \(b=\omega(-y_2,y_1)\) the flow is isometric. A unit vector visits \(1/4<|y_1|<1/2\) arbitrarily often on \([0,1]\) as \(\omega\to\infty\). Thus the crossing bound of Paper I, Lemma C.5, fails for general vector fields.
+\pnote{\src{II}{4418-L4440}{Paper II, lines 4418--4440}\quad\src{I}{3183-L3200}{Paper I, lines 3183--3200}. These examples test the ODE assumptions in isolation. They make no assertion about which fields arise from a normalized phase.}
+\newpage
+\pagehead{03}{ORBIT GEOMETRY}{A sharp rank bound in every dimension}
+Write \(\widehat F=([F],\ell)\) with \(\ell(x)=p+Mx\) the physical map. As in Paper I, retain all physical coefficients, including constants. Put \(x_{d+1}=1\) and take the upper unitriangular affine generators \(x_j\partial_i\), \(1\le i<j\le d+1\). The orbit differential is \(R_{\widehat F}X=([XF],X\ell)\).
+\par
+\notebox{\thm{Rank lemma}Suppose \(h\mapsto([h\cdot\nabla F],Mh)\) is injective. Then the first \(d\) columns \(R_{\widehat F}(x_j\partial_1)\) are independent and
+\[
+ \operatorname{rank} R_{\widehat F}\ \ge\ \max_{1\le r\le d} r(d+1-r)
+ =\left\lfloor\frac{(d+1)^2}{4}\right\rfloor .
+\]
+The bound is attained for every \(d\ge2,\ k\ge4\) when the closure permits \(M=0\).}
+\thm{Proof}Lift the translation columns to vector polynomials \(g_i=(\partial_iF,Me_i)\). Order terms first by total degree, then lexicographically, then by component with the phase component last in priority. The phase constant is the smallest term. Multiplication by a monomial preserves comparisons. Reduce each \(g_i\) by earlier columns only until the leading terms \(m_i\) are distinct, ignoring scalar factors. Injectivity modulo the phase constant ensures no reduced column has only that term. All reductions lift to the orbit columns since each multiplier allowed at \(i\) is allowed at every earlier index.
+\par
+For index \(i\), the resulting leading terms after projection are \(S_i=\{m_i x_j:i<j\le d+1\}\). In particular \(|S_i|=d+1-i\). Two such sets intersect in at most one term. An intersection requires equal components and a nontrivial ratio of two distinct multipliers from \(1,x_1,\ldots,x_d\), which determines the ordered pair uniquely. Selecting one column per distinct leading term gives, for every \(r\),
+\[
+ \operatorname{rank}R_{\widehat F}\ge\left|\bigcup_{i=1}^r S_i\right|
+ \ge\sum_{i=1}^r(d+1-i)-\binom r2=r(d+1-r).
+\]
+On the closed stopped window of Paper I, (3.1), the singular value at index \(\lfloor(d+1)^2/4\rfloor\) and the smallest singular value on the first group are \(\gtrsim P^{-C}\) by compactness and its semialgebraic conditioning lemma, for fixed \(d,k\).
+\subh{Equality and the first nonabelian example}
+Write \(x=(x_1,y)\), \(m=d-1\), and take \(q=x_1-\tfrac12\sum_{a=1}^m y_a y_{m+1-a}\), \(F=q^2\), \(M=0\). The translation derivatives are \(2q\) times independent affine forms. Multiplication by \(2q\) is injective even after quotienting its output by constants. The span of \(Xq\) consists of \(1\), all \(y_a\) and exactly the quadratic monomials \(y_a y_b\) with \(a+b>m+1\), from \(y_j\partial_{y_i}\) with \(j>i\). There are \(\lfloor m^2/4\rfloor\) such unordered pairs, by fixing the smaller index \(b\) and summing \(\min(b-1,m+1-b)\) over \(1\le b\le m\). Thus the rank is \(d+\lfloor(d-1)^2/4\rfloor=\lfloor(d+1)^2/4\rfloor\).
+\par
+For \(d=4,\ k\ge4\) use coordinates \(x,y,z,w\). Now \(q=x-yw-z^2/2\), the minimum rank is six and the kernel has dimension four. It contains \(Y=\partial_y+w\partial_x\), \(Z=\partial_z+z\partial_x\), \(U=w\partial_z-z\partial_y\), with \([Z,U]=-Y\) and \(U(0)=0\). Neither commutativity nor freeness of the infinitesimal action follows at minimum rank. This example leaves the classification of other equality cases open.\finish
+\pnote{\src{I}{594-L638}{Paper I, augmented orbit and conditioning}\quad\src{I}{668-L726}{Lemma 3.4 and Theorem 3.5}. The rank bound gives \(4,6,9,12\) in dimensions \(3,4,5,6\), respectively. For invertible \(M\) the full orbit map is injective.}
+\newpage
+\pagehead{04}{TUBES AND NECESSITY}{Where multiplicity enters the argument}
+\subh{A substitute for the scalar crossing step}
+In the setting of page 2, for a \(C^1\) field let \(G(s,u)\) be a seed of class \(C^1\) with \(u\in\R^{m-1}\) and take flow segments strictly inside the core. For a fixed height \(z\) set \(\phi_z(s,u)=\Phi(z,s,G(s,u))\). With \(\beta=\partial_sG-b(G,s)\), the flow identity gives
+\[
+ D_{s,u}\phi_z=D_a\Phi(z,s,G(s,u))\,[\beta,\ D_uG].
+\]
+Hence the tube map \(\Psi(s,u,t)=(\phi_{s+t}(s,u),s+t)\) has absolute Jacobian \(|\det D_a\Phi|\,|\det[\beta,D_uG]|\). The change from \(t\) to \(z\) has Jacobian one. A single midline and one time parameter have zero volume when \(m>1\).
+\par
+A sufficient injectivity test is that each fixed-height parameter domain is convex and for some invertible \(A_z\), the symmetric part of \(A_zD\phi_z\) is positive definite throughout that domain. Integrating along a segment and pairing with its direction proves strict monotonicity of \(A_z\phi_z\). Then the area formula computes the volume by integrating the Jacobian. The bound on the forward and inverse differentials on page 2 controls the first factor between \(K_0^{-m}\) and \(K_0^m\).
+\par
+The sign of the determinant alone does not imply this conclusion. For planar rotation \(R_t\) take \(G(s,u)=(1+u,0)\), \(0<u<1\). The map \((s,u,t)\mapsto(R_tG(s,u),s+t)\) has absolute Jacobian \(1+u\) with constant orientation. It identifies \((s,u,t)\) with \((s+2\pi,u,t-2\pi)\) whenever both belong to the domain.
+\subh{The lower bound works in all dimensions}
+Write \(x=(x_1,x')\). In a degree-\(k\) seed \(J(u,x')\) with zero constant term set the \(d\) coefficients of \(u^{k-1}\) and \(u^{k-1}x'_j\) to zero. Choose \(c=[u^k]J\in(1,1+\eta)\) and all other free coefficients of size \(<\eta\). With \(2/5<t<3/5\), \(|a_j|<1/(20d)\), put
+\[
+ F(x)=J((x_1-t-a\cdot x')/\epsilon,x')\pmod{\R}.
+\]
+Divide the coefficients of \(x_1^{k-1}\) and \(x_1^{k-1}x'_j\) by that of \(x_1^k\). The ratios give \(-k(t,a)\), and inverse substitution recovers \(J\). Factor the differential through the common affine substitution. Before substitution the free coefficient columns are coordinate vectors. The other columns are \(-\epsilon^{-1}J_u\) and \(-\epsilon^{-1}x'_jJ_u\), giving \(-(kc/\epsilon)I_d\) in the omitted rows. The full absolute Jacobian is \((kc)^d\epsilon^{-\chi-d}\) by the affine determinant on page 5.
+\par
+For the displayed representative the inner integral in \(u\) has limits \(-(t+a\cdot x')/\epsilon\) and \((1-t-a\cdot x')/\epsilon\). At \(J=u^k\) the real part of the whole-line integral is \(2\Gamma(1/k)\cos(\pi/(2k))/k>0\). The tails past \(|u|=L\) are uniformly \(O_{d,k}(L^{1-k})\) by integration by parts, since \(|J_u|\gtrsim|u|^{k-1}\) and \(|J_{uu}|\lesssim |u|^{k-2}\) there. Fix \(L\) large and then \(\eta\) small. By continuity on \([-L,L]\) every inner integral has real part bounded below uniformly in \(x'\) for small \(\epsilon\). Thus \(|\cI|\gtrsim\epsilon\). Taking \(\epsilon\) a sufficiently large fixed multiple of \(\delta\) gives the lower tail by change of variables.\finish
+\pnote{\src{II}{4435-L4440}{Paper II, Lemma 7.27(ii)}\quad\src{I}{2942-L2979}{Paper I, Proposition 7.2}. The sufficient test for tube injectivity above is an additional hypothesis. It has not been derived for the full range of higher-dimensional stopping regions.}
+\newpage
+\newpage
+\pagehead{05}{GLOBAL UPPER BOUND}{Normalize a large band by one fixed frame}
+We prove the upper estimate under \(B_{d,k}<p_*\). Put \(A=A_{d,k}\). For some \(0<\sigma<1/k\) and \(\theta>0\), we have
+\[
+ b=D+(1-\sigma)A,\qquad (1+\theta)b<p_*.
+\]
+The stationary-set theorem [1, Theorem 1.1] gives
+\[
+ |\cI(F)|\lesssim_{d,k}\sup_{\mu\in\R}|\{x\in Q:\mu\le F(x)\le\mu+1\}|.
+\]
+Thus, up to a fixed rescaling of the level, it suffices to bound the coefficient measure of phases admitting a measurable set \(S\subset Q\) of measure at least \(\delta\) on which \(\osc_S F\le1\). Here \(\osc_S F=\sup_S F-\inf_S F\). Constants may depend on \(d,k,\sigma,\theta\). We may use outer measure for any existential condition below, since we construct measurable majorants.
+\par
+\thm{Local estimate used here}In a fixed bounded box, suppose a unit band contains \(d+1\) measurable sets each of measure at least \(t\), such that every choice of one point in each gives a simplex with absolute edge determinant \(\gtrsim1\). The measure of such normalized phases is \(\lesssim t^{-b}\) for \(0<t\le1\). Pages 6--8 prove this estimate.
+\subh{A convex stopping argument}
+Start with \(C=Q\), and let \(v=|C|\). While a compact convex subset \(C'\subset C\) of volume at most \(v/2\) removes less than \(c\delta(\delta/v)^\theta\) of \(S\cap C\), replace \(C\) by \(C'\). Choose \(c\) so small that \(c2^\theta/(1-2^{-\theta})<1/2\). As long as the volumes before the cuts are at least \(\delta/2\), the geometric sum of discarded masses is less than \(\delta/2\). Hence this restriction holds inductively and the process stops after finitely many steps. In the final \(C\), every such cut removes at least \(c\delta(\delta/v)^\theta\).
+\par
+Normalize \(C\) by a catalogue frame \(T\) for which \(T^{-1}C\) lies in a fixed box and \(|\det DT|\asymp v\). A slab of sufficiently small fixed width \(\rho\) in that box meets \(T^{-1}C\) in a set whose image has volume at most \(v/2\). Thus the normalized band has mass \(\gtrsim(\delta/v)^{1+\theta}\) outside every such slab. Choose \(d+1\) small grid cells successively. At each step take a hyperplane through the earlier chosen points, and select a cell with this much mass up to a fixed factor outside its slab. Choose a point there. At the first step use the total mass. The edge determinant is at least \(\rho^d\) up to a fixed factor. Taking the grid sufficiently fine preserves a positive lower bound under all replacements within the cells.
+\subh{Catalogue size and summation}
+A maximum-volume simplex in \(C\) gives a containing parallelepiped of volume \(\asymp v\), since maximality bounds all barycentric coordinates by one in modulus. Its singular values are bounded. Use dyadic lengths \(s_1\le\cdots\le s_d\lesssim1\), with product \(\asymp v\). Page 6 gives the count \(O(v^{-d})\) over all shapes of this volume. The coefficient pullback \([F]\mapsto[F\circ T]\) has absolute determinant \(|\det DT|^\chi\) by Paper I, Lemma 2.1. Indeed translation is triangular, orthogonal factors preserve volume, and for a diagonal map each diagonal entry occurs with total exponent \(\sum_{j=1}^k\binom{j+d-1}d=\chi\) by symmetry. Summing the coefficient costs over dyadic volume classes gives
+\[
+ \lesssim\sum_{\delta\lesssim v\lesssim1}v^{-d-\chi}(v/\delta)^{(1+\theta)b}
+ \lesssim\delta^{-p_*}.
+\]
+The first comparison uses the local estimate with \(t\asymp(\delta/v)^{1+\theta}\). The strict exponent gap makes the last sum geometric.\finish
+\pnote{\src{I}{178-L199}{Affine determinant}\quad\src{I}{309-L334}{Physical catalogue}. The adaptive choice of \(C\) only proves existence of a suitable member of a family fixed independently of the coefficients.}
+\newpage
+\pagehead{06}{COEFFICIENT VOLUME}{Count choices without fixing the sample}
+\subh{Proof of the catalogue count}
+For a fixed dyadic shape let \(E=\diag(s_1,\ldots,s_d)\). A relative neighbourhood \(\|E^{-1}(O-I)E\|<c_d\) in \(SO(d)\) has Haar measure comparable to \(\prod_{i<j}s_i/s_j\). Indeed, the matrix exponential and logarithm commute with conjugation. In skew logarithm coordinates the allowed entries have sizes \(s_i/s_j\) for \(i<j\), by the two transposed entries. The logarithm is local here since \(\|O-I\|_{\rm HS}^2=2d-2\tr O\) is small by trace invariance. The Haar density is comparable to a constant there. Packing translates gives an orientation net with the reciprocal count. More precisely, take maximal disjoint left translates of a smaller neighbourhood. Enlarging these by its inverse covers the group, and the conjugated transition matrices remain uniformly bounded. In the singular value decomposition choose the left factor in \(SO(d)\), absorbing a reflection on the right. The right factor acts on a bounded ball. The center lattice in each orientation costs \(O(v^{-1})\) since the physical centers and side lengths are bounded. Rounding the axes and center only enlarges the normalized box by a fixed factor.
+\par
+For \(v\) in a single dyadic class the count for each shape is at most
+\[
+ C v^{-1}\prod_{i<j}\frac{s_j}{s_i}\ \asymp\ C v^{-d}\prod_{i=2}^d s_i^{2(i-1)}.
+\]
+Once \(s_2,\ldots,s_d\) are fixed there are \(O_d(1)\) choices for \(s_1\). Each of the other dyadic sums converges. In particular no logarithmic loss is needed at the weak endpoint.
+\subh{The local estimate}
+Write \(U\) for the fixed box and \(\Delta(X)\) for the determinant of evaluation on the full monomial basis of \(\cP_k=\R[x_1,\ldots,x_d]_{\le k}\) at \(X=(x_1,\ldots,x_D)\in U^D\), with the constant column first. Here the \(x_j\) are points. We will prove on pages 7--8 that every band in the local estimate supplies a set of tuples of measure \(\gtrsim t^D\) satisfying
+\[
+          |\Delta(X)|\gtrsim t^A,\qquad
+          |F(x_j)-F(x_1)|\le1\quad(2\le j\le D). \tag{1}
+\]
+For fixed \(X\), subtract the first evaluation row from the others. Expanding in the constant column gives exactly the determinant of the difference map on \(V_{d,k}\). Thus the coefficient measure of the displayed inequalities is \(2^N/|\Delta(X)|\) when the determinant is nonzero. Integrating (1) in both orders bounds the desired measure by
+\[
+ Ct^{-D}\int_{\{X\in U^D:\,|\Delta(X)|\gtrsim t^A\}}\frac{\dd X}{|\Delta(X)|}
+ \ \lesssim\ t^{-D-(1-\sigma)A}\int_{U^D}|\Delta(X)|^{-\sigma}\,\dd X. \tag{2}
+\]
+\subh{The inverse moment in (2)}
+For a nonzero polynomial \(P\) of degree at most \(k\), one has \(\int_U |P|^{-\sigma}\lesssim\|P\|_{\infty,U}^{-\sigma}\) for \(\sigma<1/k\). To see this, take rays from a point of maximum modulus in the closed box. On each unit-rescaled ray segment, a sublevel of relative height \(u\) has length \(O_k(u^{1/k})\). Interpolate at \(k+1\) points of that sublevel separated by a constant times its length, and evaluate at the starting point. Polar integration and layer cake give the claim.
+\par
+Fix a tuple \(Y\in U^D\) with \(\Delta(Y)\ne0\), which exists since no nonzero polynomial vanishes throughout \(U\). Apply the estimate in each point variable, replacing the supremum by the value at the corresponding \(y_j\). Allowing an infinite bound at a zero, Tonelli gives \(\int_{U^D}|\Delta|^{-\sigma}\lesssim|\Delta(Y)|^{-\sigma}<\infty\).\finish
+\pnote{The first factor in (2) charges all \(D\) choices. The inverse moment recovers a fraction \(\sigma\) of the determinant exponent.}
+\newpage
+\pagehead{07}{INTERPOLATION}{From a large set to bounded derivatives}
+\subh{Many tuples control the same polynomials}
+Let \(S_0,\ldots,S_d\subset U\) be the sets in the local estimate. Give each set mass \(1/(d+1)\) with uniform density there and denote the resulting probability measure by \(\mu\). Its density is at most \(1/t\). Choose \(L\ge D\) independent samples from \(\mu\). With probability one every \(D\)-tuple is unisolvent, since \(\Delta\) is a nonzero polynomial and the measure is absolutely continuous.
+\par
+Among the sampled \(D\)-tuples choose one with largest absolute determinant. Its Lagrange polynomials \(\ell_j\), defined by \(\ell_j(x_i)=\mathbf1_{i=j}\), satisfy \(|\ell_j|\le1\) at every sampled point by row replacement. Put \(E_X=\{x\in U:\max_j|\ell_j(x)|\le1\}\). For any fixed choice of \(D\) indices, the probability that \(\mu(E_X)<1-\epsilon_0\) and all other points belong to \(E_X\) is at most \((1-\epsilon_0)^{L-D}\), by conditioning on those \(D\) points. Take \(\epsilon_0=1/(2(d+1))\), then choose \(L\) so that \(\binom LD(1-\epsilon_0)^{L-D}<1/2\).
+\par
+With probability at least \(1/2\) the maximizing tuple therefore has \(|E_X\cap S_i|\ge |S_i|/2\) for every \(i\). A second union bound over the \(\binom LD\) subsets shows that \(D\) independent samples alone have this property with probability at least \(1/(2\binom LD)\). The density bound converts this into Lebesgue measure \(\gtrsim t^D\). All their values of \(F\) lie in the same unit interval. It remains to bound the determinant of each such tuple.
+\subh{A rational derivative construction}
+We give the needed version of Gressman's construction [2]. On any \(E\subset U\) of measure \(\gtrsim t\) where the polynomials \(\ell_j\) are bounded by one, there exist \(p\in E\) and \(k\) successive frames of smooth local vector fields \(X^{(a)}_1,\ldots,X^{(a)}_d\) such that
+\[
+ |\det X^{(a)}(p)|\gtrsim t,\qquad
+ |X^{(r)}_{j_r}\cdots X^{(1)}_{j_1}\ell_b(p)|\le1\quad(1\le r\le k). \tag{3}
+\]
+Here \(1\le a\le k\), \(1\le b\le D\) and the \(j_s\) are arbitrary in \(\{1,\ldots,d\}\). The columns of a frame are its coordinate vectors. Begin with the polynomials \(\ell_j\) and scaled coordinate functions bounded by one. For the current finite list, select \(d\) functions \(f=(f_1,\ldots,f_d)\) maximizing \(|\det Df|\) pointwise. One fixed choice wins on a subset of comparable measure. The coordinate functions ensure positivity.
+\par
+All list entries are rational with degrees bounded in terms of \(d,k\). On the winning subset the integral of \(|\det Df|\) is bounded, by the area formula and the uniform B\'ezout bound on nonsingular inverse images after clearing denominators. Indeed a preimage away from the poles with invertible differential is an isolated simple solution, and the image lies in \([-1,1]^d\). Retain a subset of comparable measure where \(|\det Df|\lesssim t^{-1}\).
+\par
+The columns of \((Df)^{-1}\) give the next frame. By Cramer's rule each of its fields applied to each function in the list is bounded by one there. Append all these derivatives and repeat on the retained subset, using the open region where the denominators are nonzero. There are only \(k\) steps, so one point in the last subset satisfies (3) for every earlier frame.\finish
+\pnote{Apply (3) on \(E_X\cap S_i\) separately for each \(i\). The resulting points \(p_0,\ldots,p_d\) still form a uniformly nondegenerate simplex. The fields can vary with the generation and with the vertex.}
+\newpage
+\pagehead{08}{THE DETERMINANT}{Keep every vertex at a tie}
+Let \(\lambda_i\) be barycentric coordinates at the points \(p_0,\ldots,p_d\) from page 7. The polynomials \(P_\alpha=\prod_{i=0}^d\lambda_i^{\alpha_i}\), \(|\alpha|=k\), form a basis of \(\cP_k\) by homogenization using \(\sum_i\lambda_i=1\). Both basis changes are uniformly bounded by compactness of the allowed simplices. Form the table with these columns and all derivative rows in (3) at every vertex, including evaluation at order zero.
+\par
+Order the rows by word length and the columns by \(r_\alpha\). At \(p_i\) the vanishing order of \(P_\alpha\) is \(k-\alpha_i\). Hence the table is block lower triangular. In the block for \(r=r_\alpha\) only vertices \(i\in I_\alpha=\{i:\alpha_i=\max_j\alpha_j\}\) contribute. There the initial form in coordinates \(\lambda_{-i}=(\lambda_j)_{j\ne i}\) is the monomial with exponents \(\alpha_{-i}\), as in [3, Section 4]. Terms differentiating a field coefficient vanish because they involve fewer than \(r\) derivatives of the column.
+\subh{Symmetry of the leading columns}
+For \(r>0\), first use ordinary ordered partial derivatives in these coordinates. Each column is a vector in \(\bigoplus_{i=0}^d(\R^d)^{\otimes r}\). Its support at \(i\in I_\alpha\) consists of words with letter counts \(\alpha_{-i}\), all with value \(\prod_{j\ne i}\alpha_j!\). Distinct columns have disjoint supports, since the word and the vertex recover \(\alpha\). Normalize the \(n_r\) columns at this level to obtain an orthonormal matrix \(U_r\). The actual fields act on these columns by
+\[
+ T=\bigoplus_i\bigotimes_{a=1}^r M_{ia},\qquad
+ M_{ia}=\big(D\lambda_{-i}\,X_i^{(a)}(p_i)\big)^\top,\qquad |\det M_{ia}|\gtrsim t.
+\]
+Here \(X_i^{(a)}\) denotes the frame at vertex \(i\). Write \(M_{ia}=O_{ia}\exp H_{ia}\) by polar decomposition with \(H_{ia}\) symmetric, and put \(L=\bigoplus_i\sum_a H_{ia}^{[a]}\), where the superscript means action in slot \(a\) alone. Then \(T^\top T=e^{2L}\) and
+\[
+           \tr(U_r^\top L U_r)=\frac{n_r}{d(d+1)}\sum_{i,a}\tr H_{ia}. \tag{4}
+\]
+Indeed, changing a single letter changes its counts, giving zero for each off-diagonal contribution in a column's inner product. For each fixed slot the total squared mass \(n_r\) is distributed equally among all \(d(d+1)\) pairs of vertex and letter, by permutation symmetry. For example, \(\lambda_0^{k/2}\lambda_1^{k/2}\) for even \(k\) contributes half its squared mass at each of vertices zero and one. Assigning each tie to the first eligible vertex would break this symmetry.
+\subh{Volume and row selection}
+In an eigenbasis for \(L\) with eigenvalues \(\eta_j\), Cauchy--Binet expresses \(\det(U_r^\top e^{sL}U_r)\) as the weighted mean of \(\exp(s\sum_{j\in J}\eta_j)\) with weights given by squared maximal minors of \(U_r\) in that basis. At \(s=0\) the weights sum to one, and differentiation gives mean exponent \(\tr(U_r^\top L U_r)\). Jensen's inequality at \(s=2\) and (4) give
+\[
+ \det(U_r^\top T^\top T U_r)^{1/2}
+ \ge \exp\big(\tr(U_r^\top L U_r)\big)
+ =\prod_{i,a}|\det M_{ia}|^{n_r/(d(d+1))}\gtrsim t^{rn_r/d}.
+\]
+Choose a minor of comparable size at each level by Cauchy--Binet. The ordinary derivative columns before normalization have fixed positive norms and the order-zero block is the identity. Concatenating the rows gives a determinant \(\gtrsim t^{\sum_r rn_r/d}=t^A\) also in the ordinary monomial basis. Passing to the Lagrange basis divides its magnitude by \(|\Delta(X)|\), while (3) bounds every new entry by one. This proves (1).\finish
+\newpage
+\pagehead{09}{DEGREE RANGES}{What the exponent test proves}
+\subh{A bound valid in every dimension}
+Choose \(\alpha\) uniformly from the \(D\) weak compositions of \(k\) into \(d+1\) parts. This is the law obtained by choosing \(u\) uniformly on the probability simplex, then drawing \(k\) independent letters with probabilities \(u\) and recording the counts. Indeed the simplex average of \(u^\alpha\) is \(d!\prod_i\alpha_i!/(k+d)!\) by iterated beta integration. Multiplying by the multinomial coefficient gives \(1/D\).
+\par
+By conditional Jensen, \(\mathbb E\max_i\alpha_i\ge k\,\mathbb E\max_i u_i\). Inclusion--exclusion on the simplex and translation of \(j\) specified coordinates by \(s\) give
+\[
+ \mathbb E\max_i u_i
+ =\sum_{j=1}^{d+1}(-1)^{j+1}\binom{d+1}j\int_0^1(1-js)_+^d\,\dd s
+ =\frac{H_{d+1}}{d+1}.
+\]
+The last identity follows by integrating \((1-(1-x)^{d+1})/x\) on \([0,1]\). Since \(\chi=kD/(d+1)\), substitution into the definition of \(B_{d,k}\) yields
+\[
+ \frac{B_{d,k}-\chi}{D}\le
+ \frac{d^2-(k-1)(H_{d+1}-1)}{d(d+1)} .
+\]
+Thus a nonpositive right side already gives a strict gap below \(p_*=\chi+d\).
+\subh{Finite checks below the harmonic bound}
+Counting the event \(\max_i\alpha_i\ge m\) by inclusion--exclusion gives the exact sum
+\[
+ S=\sum_{\alpha}\max_i\alpha_i
+ =\sum_{m=1}^k\ \sum_{j=1}^{\min(d+1,\lfloor k/m\rfloor)}
+ (-1)^{j+1}\binom{d+1}{j}\binom{k-jm+d}{d},\qquad A_{d,k}=\frac{kD-S}{d}.
+\]
+\begin{tabularx}{\linewidth}{@{}Lrrrrrrr@{}}
+\toprule
+Dimension \(d\)&2&3&4&5&6&7&8\\
+\midrule
+Harmonic bound from \(k=\)&6&10&14&19&24&30&36\\
+Exact test from \(k=\)&4&8&12&16&21&26&32\\
+\bottomrule
+\end{tabularx}
+\par
+For \(d=4\), the exact margins \(p_*-B_{4,k}\) at \(k=11,12,13\) are respectively \(-338/11,\ 3751/48,\ 3356/13\). In particular \(k=12\) gives \(D=1820,\ A_{4,12}=10795/4,\ p_*=4372\). The accompanying script checks every degree up to the first row by rational arithmetic. The harmonic estimate controls all larger degrees.
+\subh{Two different limitations}
+The power \(A\) in (1) is optimal for general sets of this kind. Take balls of radius \(t^{1/d}\) around the vertices of a fixed simplex. On their union \(|P_\alpha|\lesssim t^{r_\alpha/d}\) in that simplex's coordinates, so every evaluation determinant is \(O(t^A)\). An improvement would have to use other information, for instance the frequency of small determinants in (2).
+\par
+For \(d\ge3,\ 2\le k\le d\), no weak \(L^{p_*}\) bound for the supremum of unit band measures is possible. Every phase in a coefficient ball of radius \(R\ge1\) has range of length \(O(R)\) on \(Q\), so some unit band has measure \(\gtrsim R^{-1}\). Thus the supremum has level sets of size at least \(c\delta^{-N}\). Here \(N>p_*\) since \(D(1-k/(d+1))>d+1\). For \(k=2\) the left side is \((d+2)(d-1)/2\), and for \(k\ge3\) it is at least \(\binom{d+3}3/(d+1)\).
+\par
+In dimension four, \((N,p_*)=(34,25),(69,60)\) for \(k=3,4\). For \(5\le k\le11\) the sufficient test fails and this obstruction disappears. The quadratic proof on page 10 retains cancellation.
+\newpage
+\pagehead{10}{QUADRATICS AND SOURCES}{The separate quadratic argument}
+\label{lastpage}
+Here \(\chi=d+2\) and \(p_*=2d+2\). Mockenhaupt's quadratic convergence exponent is already used in Paper II. We record a Gaussian proof including the weak bound for the cube.
+\par
+Write \(F=x^\top Mx+\ell\cdot x\) with \(M\) real symmetric. These coordinates change Lebesgue measure by a fixed factor. Order its eigenvalues by decreasing absolute value, let \(h_i=(1+\lambda_i^2)^{1/2}\), and let \(\ell'_i\) be the components in an orthonormal eigenbasis. The Gaussian integral has modulus
+\[
+ \left|\int_{\R^d}e^{-|x|^2+iF(x)}\,\dd x\right|
+ =\pi^{d/2}\prod_i h_i^{-1/2}
+ \exp\left(-\frac14\sum_i(\ell'_i/h_i)^2\right).
+\]
+In spectral coordinates the matrix density, up to a constant and Haar measure, is \(\prod_{i<j}|\lambda_i-\lambda_j|\lesssim\prod_i h_i^{d-i}\). Indeed differentiation of orthogonal conjugation at a diagonal matrix multiplies each skew direction \(ij\) by \(\lambda_j-\lambda_i\), and generically the ordered coordinates have bounded multiplicity. Repeated eigenvalues form a null set.
+\par
+Set \(\ell'_i=h_i z_i\) and take \(2^{m_i}\le h_i<2^{m_i+1}\) with \(m_i\ge0\). At fixed \(z\), exceeding \(\delta\) requires \(\sum m_i\le L=\log_2(\pi^d\delta^{-2}e^{-|z|^2/2})\). After integration over angles the coefficient measure per \(\dd z\) is bounded by
+\[
+ C\sum_{\sum m_i\le L}2^{\sum_i(d+2-i)m_i}
+ \lesssim 2^{(d+1)L}\sum_{m_2,\ldots,m_d\ge0}2^{-\sum_{i=2}^d(i-1)m_i}
+ \lesssim 2^{(d+1)L}.
+\]
+Each dyadic eigenvalue interval costs \(O(2^{m_i})\) and the linear change costs another \(2^{m_i}\). Summing in \(m_1\) first gives the displayed inequality. Integration in \(z\) proves the weak bound.
+\subh{Transfer to the cube}
+Use the equivalent weak norm \(\sup_{0<|E|<\infty}|E|^{-1+1/p_*}\int_E|g|\), whose equivalence follows by integrating the distribution bound and testing on level sets. A smooth compactly supported amplitude \(a\) gives an integrable superposition of translates in \(\ell\) of the Gaussian integral by Fourier inversion of \(a(x)e^{|x|^2}\). This preserves the bound up to a constant depending on \(a\).
+\par
+Take the tensor product of smooth nonnegative dyadic partitions of \((0,1)\), with one interior term and a fixed rescaled bump at each end at scales \(2^{-n}\), \(n\ge2\). For an affine copy with linear part \(B\), the norm scales by \(|\det B|^{1-\chi/p_*}\) by the coefficient determinant. These factors sum to \((1+2\sum_{n\ge2}2^{-n(1-\chi/p_*)})^d<\infty\). The atoms sum absolutely for each phase, giving the cube estimate. In both proofs, layer cake and \(|\cI|\le1\) give the stated strong range from the two tail bounds.\finish
+\subh{References and scope}
+{\small
+[1] S. Basu, S. Guo, R. Zhang and P. Zorin-Kranich, \href{https://ems.press/content/serial-article-files/52499\#page=2}{A stationary set method for estimating oscillatory integrals}, J. Eur. Math. Soc. 28 (2026), 2067--2100, Theorem 1.1.\par
+[2] P. T. Gressman, \href{https://arxiv.org/pdf/2407.18860\#page=37}{Generalized sublevel estimates for form-valued functions and related results for Radon-like transforms}, arXiv:2407.18860, Theorem 3.\par
+[3] Y. Chen, \href{https://hexagonmath.org/2612.01249v2}{Critical moments and the continuous Tarry problem for complete Parsell--Vinogradov systems}, Hexagon 2612.01249v2 (2026). \href{https://hexagonmath.org/pdf/2612.01249v2\#page=3}{Corollary 1.5} claims the full range and Section 1.3 discusses Woo's papers. I use the grading of \href{https://hexagonmath.org/pdf/2612.01249v2\#page=7}{Section 4}. I have not verified the full preprint.\par
+[4] J. Woo, \src{I}{565-L584}{Paper I, smooth reduction} and \src{II}{126-L143}{Paper II, quadratic case}, working manuscripts. Other links in the note refer to the same repository revision.\par}
+\end{document}

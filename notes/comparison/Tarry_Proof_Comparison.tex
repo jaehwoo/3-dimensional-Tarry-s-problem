@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=23pt,headsep=6.6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,booktabs,array,tabularx,xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182D40}
+\definecolor{marine}{HTML}{006762}
+\definecolor{muted}{HTML}{526879}
+\definecolor{soft}{HTML}{ECF5F4}
+\definecolor{bar}{HTML}{B8CFD1}
+\hypersetup{colorlinks=true,linkcolor=marine,urlcolor=marine,citecolor=marine,pdftitle={Comparing three approaches to the continuous Tarry problem},pdfauthor={Research note}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.8pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{ink}TARRY'S PROBLEM\quad\textcolor{marine}{PROOF COMPARISON}}
+\fancyhead[R]{\sffamily\small\color{muted}Comparison\quad 16 December 2026}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}TARRY\qquad\textcolor{marine}{\footlabel}}
+\fancyfoot[R]{\sffamily\small\color{ink}\thepage\quad/\quad\pageref*{lastpage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{bar}\leaders\hrule height .45pt\hfill}}
+\newcommand{\footlabel}{}
+\newcommand{\pagehead}[3]{\renewcommand{\footlabel}{#2}\phantomsection\pdfbookmark[1]{#3}{p#1}{\sffamily\bfseries\small\color{marine}#1\quad #2\par}{\sffamily\bfseries\fontsize{18.5}{22}\selectfont\color{ink}#3\par}\vspace{2pt}}
+\newcommand{\subh}[1]{\par\vspace{2pt}{\sffamily\bfseries\color{ink}\fontsize{12}{15}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{\textcolor{marine}{\bfseries #1}}
+\newcommand{\notebox}[1]{\par\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\pnote}[1]{\par\vfill{\color{bar}\hrule height .5pt}\vspace{4pt}{\footnotesize\color{muted}#1\par}}
+\newcommand{\src}[3]{\href{https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/5a661c71bd718e91b71931d6e12a8edde8c57c37/Complete_Affine_Jets_#1.tex\#L#2}{#3}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\tfracb}[2]{\tfrac{#1}{#2}}
+\newcommand{\smallgap}{\vspace{2pt}}
+\newcommand{\thm}[1]{\lead{#1.}\enspace}
+\newcommand{\finish}{\hfill\(\square\)}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\raggedbottom
+\begin{document}
+\color{ink}
+\newcommand{\chen}[2]{\href{https://hexagonmath.org/pdf/2612.01249v2\#page=#1}{#2}}
+\newcommand{\pc}{p_*}
+\newcommand{\BC}{B_{\mathrm{Chen}}}
+\newcommand{\BN}{B_{\mathrm{note}}}
+\newcommand{\even}[1]{\left[#1\right]_2}
+\newcommand{\wt}{\operatorname{wt}}
+\pagehead{01}{SCOPE}{How much of the generalization is shared?}
+\notebox{\lead{The higher-dimensional note combines two approaches.} It keeps Woo's fixed affine frames and coefficient counting, and explicitly adopts Chen's simplex grading. The common numerical weight can be identified exactly. The two upper bounds then estimate different quantities.}
+Write \(d\) for the physical dimension, denoted \(n\) by Chen. For \(d,k\ge2\), let \(Q=[0,1]^d\) and choose the zero-constant representative of each phase of degree at most \(k\) modulo constants. Set
+\[
+ E f(F)=\int_Q f(x)e^{iF(x)}\,\dd x,\quad
+ D=\binom{d+k}{d},\quad N=D-1,\quad
+ \chi=\binom{d+k}{d+1},\quad \pc=\chi+d .
+\]
+Chen's \(2\pi\) convention rescales coefficient space by a constant. In each text the map \([F]\mapsto[F\circ T]\) for \(T(x)=Mx+b\) has absolute determinant \(|\det M|^\chi\). This is \src{I}{178-L199}{Paper I, Lemma 2.1}, and \chen{1}{Chen, (1)}.
+\subh{Three different upper bounds}
+\begingroup\small
+\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{29mm}LL@{}}
+\toprule
+\textbf{Text} & \textbf{Result under discussion} & \textbf{Main step} \\
+\midrule
+\src{I}{91-L128}{Woo, Paper I} and \src{II}{85-L116}{Paper II}
+& For \(d=3\), the cube integral belongs to \(L^p\) exactly when \(p>\pc\). Paper I treats \(k\ge14\) and Paper II treats \(2\le k\le13\). Both also address fixed smooth amplitudes above \(\pc\).
+& Fix a family of physical frames, then use regular and surface estimates to control coefficient volume. Low degrees require additional arguments.\\
+\addlinespace
+Our note, pp.~5--10
+& For \(f=1\), a two-sided small-level estimate of order \(\delta^{-\pc}\) when \(\BN<\pc\), and separately for quadratics. In dimension four this covers \(k=2\) and \(k\ge12\).
+& Find a large unit band of \(F\). Normalize it by a fixed frame. Bound the volume of possible coefficients using interpolation at \(D\) points.\\
+\addlinespace
+\chen{2}{Chen v2, Theorem 1} and \chen{3}{Corollaries 1.3--1.5}
+& Claims the full degree range, the weak endpoint for \(f\in L^{\pc/d,\pc}(Q)\), and exact leading constants for the small-level distribution and critical logarithmic moment.
+& Estimate products of oscillatory integrals near simplex vertices. Localize using Gaussian windows and integrate over affine frames using a hyperplane Radon estimate.\\
+\bottomrule
+\end{tabularx}
+\endgroup
+\subh{The common lower-bound family}
+In \src{I}{2942-L2979}{Paper I, Proposition 7.2}, normalize the seed so that its \(u^{k-1}\) coefficient vanishes as a polynomial in \(x'\). Write \(u=(x_1-q(x'))/\epsilon\), where \(q\) is affine. Expanding the seed gives the family of \chen{4}{Chen, Section 2} with \(B=\epsilon^{-k}\), leading coefficient \(b=c\epsilon^{-k}\) and lower coefficients scaled by \(\epsilon^{-j}\) in degree \(j\) of the normal variable. Thus both obtain the volume \(\epsilon^{-\chi-d}\). The extra \(d\) comes from the offset and \(d-1\) slopes.
+\subh{What the generalization uses}
+The high-degree argument in \emph{Complete affine jets in higher dimensions} uses the \href{https://ems.press/content/serial-article-files/52499\#page=2}{stationary-set theorem of Basu, Guo, Zhang and Zorin-Kranich}. It selects a convex region in which a phase band has mass away from each thin slab. Chen's \chen{29}{Section 14.3} instead maximizes a weighted sum of localized oscillatory integrals. Both procedures find separated vertex regions. Their input data differ.
+\pnote{\href{https://hexagonmath.org/2612.01249v2}{Y. Chen, Hexagon 2612.01249v2}, \chen{3}{Section 1.3}, cites J. Woo's three-variable manuscripts and indicates that its local estimates are supplied separately. The comparison concerns the arguments in the texts. It establishes no priority claim and gives no independent certification of the full preprint.}
+\newpage
+\pagehead{02}{LOCAL ALGEBRA}{The same numerical weight appears twice}
+For \(k\ge3\), let \(v_0,\ldots,v_d\) be the vertices of a nondegenerate simplex, with barycentric coordinates \(\lambda_i\). Homogenization identifies polynomials of degree at most \(k\) with linear combinations of \(P_\alpha=\prod_i\lambda_i^{\alpha_i}\), where \(|\alpha|=k\). Write
+\[
+ M_\alpha=\max_i\alpha_i,\quad I_\alpha=\{i:\alpha_i=M_\alpha\},\quad
+ r_\alpha=k-M_\alpha,\quad A_{d,k}=\frac1d\sum_{|\alpha|=k}r_\alpha .
+\]
+The vanishing order at \(v_i\) is \(k-\alpha_i\). The order \(r_\alpha\) therefore appears at every vertex of \(I_\alpha\). The note uses precisely this grading from \chen{7}{Chen, Section 4}.
+\subh{How the weights agree}
+For a fixed vertex \(i\), let \(\mathcal A_s\) consist of the local exponents \(\beta=\alpha_{-i}\) for which \(i\in I_\alpha\) and \(|I_\alpha|\le s\). By symmetry the sum \(w(\mathcal A_s)=\sum_{\beta\in\mathcal A_s}\beta_j\) is the same for any one local coordinate \(j\). In the notation of \chen{10}{Chen, Section 6}, put
+\[
+ q_s=\frac1s-\frac1{s+1}\quad(1\le s\le d),\qquad q_{d+1}=\frac1{d+1},
+ \qquad \BC=\sum_{s=1}^{d+1}q_s w(\mathcal A_s).
+\]
+A monomial tied at \(m\) vertices enters with weight \(\sum_{s=m}^{d+1}q_s=1/m\) at each. Summing over those vertices counts its degree \(r_\alpha\) once. Symmetry divides the total equally among the \(d\) coordinate directions and the \(d+1\) vertices. Hence
+\notebox{\centering\(\displaystyle (d+1)\BC=A_{d,k},\qquad
+ \BN=D+\left(1-\frac1k\right)A_{d,k}.\)}
+Here \(\BC\) is Chen's weight before enlarging the local systems. \(\BN\) is the limiting exponent of the coefficient estimate in the note, denoted there by \(B_{d,k}\).
+\subh{What changes in the proof}
+\thm{The note}The \(D\)-point evaluation matrix includes the constant column. The \(d+1\) pure powers give the identity matrix at order zero. A rational version of \href{https://arxiv.org/pdf/2407.18860\#page=37}{Gressman's vector fields} turns bounded Lagrange polynomials into controlled derivatives. In the leading derivative block each normalized column assigns equal squared mass to its tied vertices. Polar decomposition and convexity then give an evaluation determinant of size \(\gtrsim t^{A_{d,k}}\) on many tuples, where \(t\) bounds the mass available near each vertex from below. The idea of using symmetry to control volume under a linear map also appears in \chen{6}{Chen, Section 3.2}, for a single substitution acting on a monomial subspace.
+\par
+\thm{Chen}The signed moment differences cancel constants separately at each vertex. The \(d\) remaining independent vertex values are represented by special polynomials with first surviving order \(\lceil k/2\rceil\). Shared coefficients are estimated by mixed H\"older inequalities. The product estimate is transferred from initial forms using complex log canonical thresholds. The weighted estimate used in \chen{28}{Section 14, (50)} is
+\[
+  \int_{\R^N}\prod_{i=0}^d |E g_i(F)|^\ell\,\dd F
+  \lesssim\prod_{i=0}^d |S_i|,\qquad \ell<\frac{\pc}{d+1},
+\]
+where \(|g_i|\le\mathbf1_{S_i}\) and \(S_i\) lies near \(v_i\). Here the integrals extend over the indicated supports. The product still depends on cancellation within each vertex region.
+\pnote{The vector first-exit argument and the orbit-rank lemma on pp.~2--4 of the note extend parts of \src{II}{4418-L4440}{Paper II} and \src{I}{668-L726}{Paper I}. The determinant proof on pp.~5--8 of the note uses neither result. Chen's main proof also bypasses the characteristic corridors.}
+\newpage
+\pagehead{03}{FOUR VARIABLES}{Where the two upper bounds separate}
+\label{lastpage}
+\subh{Degree eleven gives a numerical comparison}
+The note counts coefficient sets. For a normalized unit band the tuples cost \(t^{-D}\), the determinant costs \(t^{-A_{d,k}}\), and the inverse moment recovers \(t^{\sigma A_{d,k}}\) for any \(\sigma<1/k\) sufficiently close to \(1/k\). This requires \(\BN<\pc\). At \(d=4,\ k=11\),
+\[
+  D=1365,\qquad A_{4,11}=1840,\qquad
+  \BN=1365+\frac{10}{11}\,1840=3007+\frac{338}{11}>\pc=3007.
+\]
+Chen instead needs total even multiplicity \(L<\pc\) for a local product in \chen{20}{Proposition 10.1}. Here is a direct calculation using just the coordinate slicing option in \chen{8}{Section 5} and the sharing formula in \chen{10}{Section 6}. At the last prefix add all monomials of degree at most six to account for the vertex values. Denote the resulting systems by \(\mathcal D_s\).
+\par
+\begin{tabularx}{\linewidth}{@{}Lrrrrr@{}}
+\toprule
+Prefix \(s\)&1&2&3&4&5\\
+\midrule
+\(q_s\)&\(1/2\)&\(1/6\)&\(1/12\)&\(1/20\)&\(1/5\)\\
+Weight \(w(\mathcal A_s)\)&300&412&448&448&448\\
+Weight \(w(\mathcal D_s)\)&300&412&448&448&454\\
+Even moment \(T(\mathcal D_s)\)&394&524&572&572&578\\
+\bottomrule
+\end{tabularx}
+\par
+For reproducibility, write \([x]_2=2\lceil x/2\rceil\). Slice a set \(V\) by the exponent of its last variable, dropping the top slice if it contains only the constant. Take \(T(V)=\max([w(V)+1]_2,\sum_j T(V_j))\), with \(T=2\) for constant or linear systems and \(T=\max([w+1]_2,2h)\) in one variable of degree \(h\ge1\). The table gives
+\[
+ \BC=368=\frac{1840}{5},\qquad
+ \sum_s q_s T(\mathcal D_s)=\frac{2381}{5},\qquad
+ L=5\even{2381/5}=2390<3007.
+\]
+This count is conditional on Chen's analytic estimates. It need not be optimal. The extra amount above the common weight \(1840\) is \(550\) for this multiplicity calculation and \(1365-1840/11\) for the note's limiting coefficient exponent. The strict tests concern different objects.
+\subh{Degree four gives a structural obstruction}
+For \(d=k=4\), \(N=69\) and \(\pc=60\). Every phase in a coefficient ball of radius \(R\ge1\) has range of length \(O(R)\) on the cube. A unit interval therefore captures mass at least \(c/R\). The supremum of these band masses has a level set of measure \(\gtrsim\delta^{-69}\), making a weak \(L^{60}\) bound for that supremum impossible. The oscillatory integral may still be smaller.
+\par
+For the quartic, Chen's even-degree convention adds all degrees through two at every prefix. The simple slicing calculation then gives \(L=60\), exactly at the threshold. Chen's \chen{13}{quartic estimate (20)} uses a Brascamp--Lieb inequality for coefficients on simplex edges. With \(\lambda=3/5\) and \((T_0,T_1,T_2)=(6,10,14)\), the multiplicity per vertex becomes \([(1-\lambda)6+(\lambda-1/4)10+14/4]_2=10\). Thus \(L=50\), agreeing with the \chen{15}{tabulated margin of ten}.
+\pnote{Two related arguments in Chen v2 are worth separating from the main proof. \chen{44}{Appendix C} uses the same Gaussian spectral calculation as the note for quadratics, then uses interval Fourier projections to pass to the cube. \chen{46}{Appendix D} uses stationary sets and vertical interpolation specifically in two variables. The accompanying code checks the finite arithmetic only.}
+\end{document}
