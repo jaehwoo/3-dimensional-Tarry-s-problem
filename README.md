@@ -2,7 +2,7 @@
 
 These working manuscripts are shared to invite thorough discussion among professional harmonic analysts. The author does not deserve any credit for uploading them. The purpose of this upload is to encourage careful examination and discussion, rather than to declare a resolution of Tarry's problem.
 
-> I thank **Yuda Chen** for fully resolving the continuous Tarry problem for complete Parsell–Vinogradov systems. [Corollary 1.5](https://hexagonmath.org/pdf/2612.01249v2#page=3) of Chen’s preprint [*Critical moments and the continuous Tarry problem for complete Parsell–Vinogradov systems*](https://hexagonmath.org/2612.01249v2) (Hexagon 2612.01249v2) gives the sharp convergence criterion in every dimension and degree.
+> I thank **[Yuda Chen](https://tucydabc.github.io/)** for fully resolving the continuous Tarry problem for complete Parsell–Vinogradov systems. [Corollary 1.5](https://hexagonmath.org/pdf/2612.01249v2#page=3) of Chen’s preprint [*Critical moments and the continuous Tarry problem for complete Parsell–Vinogradov systems*](https://hexagonmath.org/2612.01249v2) (Hexagon 2612.01249v2) gives the sharp convergence criterion in every dimension and degree.
 
 The manuscripts concern the continuous Tarry convergence problem for the full total-degree Parsell-Vinogradov systems in three variables. The proposed critical exponent for the 3-dimensional Tarry's problem for degree $k$ is
 
