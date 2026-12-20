@@ -4,6 +4,8 @@ A source guide to the working manuscripts on continuous Tarry's problem in three
 
 **Status:** these are manuscript claims offered for discussion. This index checks selected statements and source locations; it does not independently verify their proofs or establish a complete resolution. Paper I awaits final revision; Paper II and the supplement await verification, readability enhancement, and final revision. Human verification and complete Lean verification remain pending.
 
+The [20 December 2026 update for Paper I](#paper-i-on-20-december-2026) records the verification of Lemma 4.3 and Theorem 4.1 under explicit published hypotheses and the remaining geometric assumption in Proposition 7.1.
+
 On 21 November 2026, Lean 4.19.0 verified the revised cap and transverse-collar portions of Paper I, Lemmas 3.16–3.18 and Theorem 3.21, and their use in Proposition 6.4 under the stated hypotheses. The audit of 34 public declarations found only `propext`, `Classical.choice`, and `Quot.sound`. [Verification report (PDF)](verification/Paper_I_Collar_Lean_Verification.pdf) · [Lean sources and audit](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/tree/8bc3781e18bc13ec128e829011d42923fabcd91c/verification-20261121-collar)
 
 Locations checked on **7 November 2026**, against manuscript commit [3e95a6b](https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/tree/3e95a6b26cf3ff42b8b5bbee1fc3ae73de70d24b) and Lean archive commit [6714b11](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/tree/6714b11056f950c6f662df0f296a8e1076c6eba2). Manuscript and Lean source links below are pinned to these versions.
@@ -166,6 +168,19 @@ The [public Lean source archive](https://github.com/jaehwoo/Tarry-problem-lean-c
 | Runnable finite checker | Source inspection identifies the degree-six fixed-graph calculation as the scope of this checker. Verification of the manuscripts' geometric estimates and convergence theorems remains pending. |
 | Fresh compilation | No Lean compilation, certificate execution, or new axiom audit was performed for this index. |
 | Full manuscript verification | Not established by this index or by the module count; complete verification remains pending. |
+
+### Paper I on 20 December 2026
+
+The [Lean 4.19.0 record](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/tree/65937da00f7e05c7be454d4480e409f38290c509/verification-20261220) identifies the two working copies by digest. The statements below agree with the [public source](https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/f3ddc83007da133ed9578f56ab9643b2b6af52b3/Complete_Affine_Jets_I.tex). The working copy uses revised regular preparation and a direct proof of Theorem 4.1. The sharper costs in the individual geometric tables remain outside the scope of that proof.
+
+| Statement in the public source | Lean declaration | Scope |
+| --- | --- | --- |
+| [Lemma 4.3, I1375–1396](https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/f3ddc83007da133ed9578f56ab9643b2b6af52b3/Complete_Affine_Jets_I.tex#L1375-L1396) | [`regularPiecesAndFixedNets`](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/65937da00f7e05c7be454d4480e409f38290c509/verification-20261220/declarations/Lemma43.lean#L29) | Both clauses under three published real-algebraic hypotheses, in the fixed RQ presentation. |
+| [Theorem 4.1, I1348–1362](https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/f3ddc83007da133ed9578f56ab9643b2b6af52b3/Complete_Affine_Jets_I.tex#L1348-L1362) | [`regular_tail`](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/65937da00f7e05c7be454d4480e409f38290c509/verification-20261220/declarations/FollowRegularTail.lean#L15) | Both clauses under five published hypotheses. The counts and the fixed-label estimates use one measurable assignment. |
+| [Proposition 7.1, I2888–2903](https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/f3ddc83007da133ed9578f56ab9643b2b6af52b3/Complete_Affine_Jets_I.tex#L2888-L2903) | [`coefficient_incidence`](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/65937da00f7e05c7be454d4480e409f38290c509/verification-20261220/declarations/IncStatement.lean#L31) and [`physical_from_null`](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/65937da00f7e05c7be454d4480e409f38290c509/verification-20261220/declarations/ThinTheorem.lean#L13) | Open. Parts (i) and (iii) retain the common chart input. Part (ii) still requires [`NullFamilies`](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/65937da00f7e05c7be454d4480e409f38290c509/verification-20261220/declarations/ThinConclusion.lean#L15-L18). |
+| [Theorem 1.1, I91–97](https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/f3ddc83007da133ed9578f56ab9643b2b6af52b3/Complete_Affine_Jets_I.tex#L91-L97) | Open | The physical incidence estimate and final assembly remain outstanding. |
+
+The [latest report](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/65937da00f7e05c7be454d4480e409f38290c509/verification-20261220/reports/Paper_I_ThinGeometry_Verification_20261220.pdf) shows where the two branches differ. For large curvature, one assignment gives both packing and the fixed-label bound in every eligible bin. For small curvature the proof gives both estimates on a supplied fiber. The missing step is a uniform construction of the required planar charts for all eligible bins. The [audit record](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/65937da00f7e05c7be454d4480e409f38290c509/verification-20261220/evidence/status.json) distinguishes compilation from independent rebuilds.
 
 ### Paper I statements verified on 13 November 2026
 
