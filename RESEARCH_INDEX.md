@@ -141,7 +141,7 @@ For $n=3$, this is the established lower bound $p^{\mathrm{Tar}}_{3,k}\ge3+\chi_
 
 ### Yuda Chen’s proposed resolution of the continuous Tarry problem
 
-I thank **[Yuda Chen](https://tucydabc.github.io/)** for sharing a proposed resolution of the continuous Tarry problem for complete Parsell–Vinogradov systems. [Corollary 1.5](https://hexagonmath.org/pdf/2612.01249v2#page=3) of Chen’s preprint [*Critical moments and the continuous Tarry problem for complete Parsell–Vinogradov systems*](https://hexagonmath.org/2612.01249v2) (Hexagon 2612.01249v2) states the sharp convergence criterion in every dimension and degree. The [preprint](https://hexagonmath.org/2612.01249v2) reports AI-assisted cross-verification and partial human understanding; its analytic arguments remain subject to mathematical review.
+I thank **[Yuda Chen](https://tucydabc.github.io/)** for making his proposed resolution of the problem publicly available on Hexagon. [Corollary 1.5](https://hexagonmath.org/pdf/2612.01249v2#page=3) of Chen’s preprint [*Critical moments and the continuous Tarry problem for complete Parsell–Vinogradov systems*](https://hexagonmath.org/2612.01249v2) (Hexagon 2612.01249v2) states the sharp convergence criterion in every dimension and degree. The [preprint](https://hexagonmath.org/2612.01249v2) reports AI-assisted cross-verification and partial human understanding; its analytic arguments remain subject to mathematical review.
 
 For $n\ge 1$ and $k\ge 2$, the critical exponent is
 
