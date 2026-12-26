@@ -13,7 +13,7 @@
   <link rel="canonical" href="https://jaehwoo.github.io/3-dimensional-Tarry-s-problem/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Tarry’s problem for the three-dimensional Parsell–Vinogradov system">
-  <meta property="og:description" content="Working manuscripts, complete affine jets, and verification status. Shared for mathematical discussion; human verification and complete Lean verification remain pending.">
+  <meta property="og:description" content="Lean checked the main theorem for degrees at least 14 under 20 published hypotheses. Lower degrees and human review remain open.">
   <meta property="og:url" content="https://jaehwoo.github.io/3-dimensional-Tarry-s-problem/">
   <script type="application/ld+json">
   {
@@ -33,7 +33,7 @@
       "description": "Zenodo concept record for all archived versions."
     },
     "subjectOf": {"@type": "CollectionPage", "url": "https://jaehwoo.github.io/3-dimensional-Tarry-s-problem/"},
-    "creativeWorkStatus": "Working manuscripts; not peer reviewed. Human verification and complete Lean verification remain pending."
+    "creativeWorkStatus": "Working manuscripts awaiting peer review. Conditional Lean proof for degrees at least 14. Partial checks for lower degrees."
   }
   </script>
   <link rel="stylesheet" href="style.css">
@@ -53,7 +53,8 @@
     <main id="main">
       <section class="status" aria-labelledby="status-heading">
         <h2 id="status-heading">Drafts for examination and discussion</h2>
-        <p>These working manuscripts are shared to invite thorough discussion among professional harmonic analysts. Their publication is not a declaration that Tarry’s problem has been resolved. Human verification and complete Lean verification remain pending.</p>
+        <p>These working manuscripts are shared to invite thorough discussion among professional harmonic analysts. Their publication is not a declaration that Tarry’s problem has been resolved. Human review remains incomplete.</p>
+        <p><strong>26 December 2026.</strong> Lean checked <a href="paper-i.html#lean-20261226">the main theorem of Paper I</a> for degrees <var>k</var> ≥ 14 under 20 explicit published hypotheses. The theorem for degrees 2 through 13 remains open in Lean.</p>
       </section>
       <section id="chen" aria-labelledby="chen-heading">
         <h2 id="chen-heading">Yuda Chen’s proposed resolution and related notes</h2>
@@ -80,9 +81,9 @@
           <caption>Current working versions and their remaining verification work</caption>
           <thead><tr><th scope="col">Manuscript</th><th scope="col">Scope and files</th><th scope="col">Manuscript status</th><th scope="col">Lean status</th></tr></thead>
           <tbody>
-            <tr><th scope="row"><a href="paper-i.html">Paper I</a></th><td>Degrees <var>k</var> ≥ 14; shared estimates<div class="links"><a href="Complete_Affine_Jets_I.pdf">Paper I PDF</a><a href="Complete_Affine_Jets_I.tex">LaTeX source</a></div></td><td>Awaits final revision.</td><td><a href="paper-i.html#lean-20261220">Lemma 4.3 and Theorem 4.1 checked under published inputs</a>. Proposition 7.1 and Theorem 1.1 remain open.</td></tr>
-            <tr><th scope="row"><a href="paper-ii.html">Paper II</a></th><td>Degrees 2 ≤ <var>k</var> ≤ 13<div class="links"><a href="Complete_Affine_Jets_II.pdf">Paper II PDF</a><a href="Complete_Affine_Jets_II.tex">LaTeX source</a></div></td><td>Awaits verification, readability enhancement, and final revision.</td><td><a href="paper-ii.html#lean-verification">Five statements passed Lean verification</a>. Complete verification pending.</td></tr>
-            <tr><th scope="row"><a href="supplement.html">Supplement</a></th><td>Supporting arguments and finite certificate data<div class="links"><a href="Complete_Affine_Jets_Supplement.pdf">Supplement PDF</a><a href="Complete_Affine_Jets_Supplement.tex">LaTeX source</a></div></td><td>Awaits verification, readability enhancement, and final revision.</td><td>Complete Lean verification pending.</td></tr>
+            <tr><th scope="row"><a href="paper-i.html">Paper I</a></th><td>Degrees <var>k</var> ≥ 14; shared estimates<div class="links"><a href="Complete_Affine_Jets_I.pdf">Paper I PDF</a><a href="Complete_Affine_Jets_I.tex">LaTeX source</a></div></td><td>Awaits final revision.</td><td><a href="paper-i.html#lean-20261226">Proposition 7.1 and Theorem 1.1</a> checked under 19 and 20 published hypotheses, respectively.</td></tr>
+            <tr><th scope="row"><a href="paper-ii.html">Paper II</a></th><td>Degrees 2 ≤ <var>k</var> ≤ 13<div class="links"><a href="Complete_Affine_Jets_II.pdf">Paper II PDF</a><a href="Complete_Affine_Jets_II.tex">LaTeX source</a></div></td><td>Awaits verification, readability enhancement, and final revision.</td><td><a href="paper-ii.html#lean-progress">Selected statements and a local step in Theorem 7.29(ii)</a> checked. Main theorem open.</td></tr>
+            <tr><th scope="row"><a href="supplement.html">Supplement</a></th><td>Supporting arguments and finite certificate data<div class="links"><a href="Complete_Affine_Jets_Supplement.pdf">Supplement PDF</a><a href="Complete_Affine_Jets_Supplement.tex">LaTeX source</a></div></td><td>Awaits verification, readability enhancement, and final revision.</td><td><a href="supplement.html#lean-progress">Physical reconstruction</a> checked under its inputs. The <a href="supplement.html#degree-six">degree-six calculation</a> is separate.</td></tr>
           </tbody>
         </table></div>
         <p class="byline" style="margin-top:16px">Paper I was revised on 21 November 2026. The <a href="paper-i.html#version-heading">version note</a> describes the change to the cap and transverse-collar estimates. <a href="paper-i.html#collar-verification">Lean verified the revised argument and its use in Proposition 6.4</a>.</p>
@@ -98,9 +99,9 @@
       </section>
       <section id="verification" aria-labelledby="verification-heading">
         <h2 id="verification-heading">Verification and attribution</h2>
-        <p>The repository records checking through ChatGPT Work mode. This is AI-assisted verification; the proof is yet to be human-verified. Lean formalization and verification are still in progress, and a complete Lean verification of the main theorem is not yet available.</p>
+        <p>The repository records AI-assisted verification through ChatGPT Work mode. Human verification remains incomplete.</p>
         <p>Completed and ongoing formalization records are published separately in <a href="https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup">Tarry-problem-lean-checkpoint-backup</a>. The presence of compiled modules or historical audit records does not by itself establish a complete formal proof of the manuscripts.</p>
-        <p><strong>Paper I · 20 December 2026.</strong> Lean checked the regular decomposition and sampling nets (Lemma 4.3) and the regular coefficient estimate (Theorem 4.1) under explicit published hypotheses. The checked direct proof differs from the proof in the posted manuscript. Proposition 7.1 still requires a uniform construction of planar null charts. See the <a href="paper-i.html#lean-20261220">scope and remaining work</a> and the <a href="https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/tree/65937da00f7e05c7be454d4480e409f38290c509/verification-20261220">reports, Lean sources and audit records</a>.</p>
+        <p><strong>Paper I · 26 December 2026.</strong> The <a href="paper-i.html#lean-20261226">coefficient incidence proof</a> now constructs the uniform planar charts and obtains packing and fixed-label estimates on the same assignment. The <a href="https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/a5d9bca8e103ea238aae62d7894df0b0051b2040/verification-20261226/reports/Paper_I_Incidence_and_Main_Verification_20261226.pdf">verification report</a> covers both parts of the main theorem. The <a href="https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/a5d9bca8e103ea238aae62d7894df0b0051b2040/verification-20261226/evidence/Statements.log#L164-L464">20 external hypotheses</a> still require independent comparison with the cited results. The <a href="paper-i.html#lean-20261220">earlier regular estimate</a> uses a different proof from the posted text.</p>
         <p>On 13 November 2026, fresh Lean builds and declaration audits passed for three complete Paper I statements: parabolic collars, derivative good points and curved strips, and the algebraic surface packing cutoff. See the <a href="paper-i.html#lean-verification">exact statements and proof lines</a> and the <a href="https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/tree/main/verification-20261113-second-portfolio">published Lean sources and verification report</a>.</p>
         <p>On 13 November 2026, five complete Paper II lemmas passed fresh Lean builds and declaration audits. See the <a href="paper-ii.html#lean-verification">exact statements, proof lines, and verified scope</a> and the <a href="https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/tree/main/verification-20261113-paper-ii-portfolio">Lean sources and verification records</a>.</p>
         <p>The standalone exact-arithmetic checker for the degree-six fixed-graph normal determinant passed its <a href="https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/actions/runs/43123858368">first public GitHub Actions run</a> on 11 November 2026 (UTC). It checks the 12 block determinant factorizations, the signed full determinant factorization, and the degrees and leading coefficients in the Euclidean remainder sequence over the field with 101 elements against values built into the script. The <a href="https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/blob/main/RESEARCH_INDEX.md#degree-six-fixed-graph-normal-determinant-checker">research index</a> gives the scope and reproduction instructions. The manuscript's geometric arguments and proposed Tarry convergence theorem still await independent proof verification.</p>

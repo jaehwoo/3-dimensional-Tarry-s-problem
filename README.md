@@ -16,7 +16,7 @@ Paper I considers the case $k\ge14$, with shared estimates throughout the whole 
 
 [![Degree-six finite-certificate check](https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/actions/workflows/verify-degree6-normal.yml/badge.svg?branch=main)](https://github.com/jaehwoo/3-dimensional-Tarry-s-problem/actions/workflows/verify-degree6-normal.yml)
 
-The badge reports the status of the degree-six finite-certificate checker on `main`. Human verification and complete Lean verification of the proposed Tarry convergence theorem remain pending.
+The badge tracks only the degree-six finite-certificate checker on `main`. See the [Lean verification status](#manuscript-and-lean-formalization-status) for the scope of the proofs.
 
 ## Higher dimensions and comparison with Chen
 
@@ -37,9 +37,13 @@ Unfortunately, we only obtain an overlapping decomposition, whose incidence coun
 
 ## Manuscript and Lean formalization status
 
-The proof has been checked through ChatGPT Work mode, but is yet to be human-verified. This records AI-assisted verification, with the outstanding work stated below. Lean formalization and verification are still in progress; completed and ongoing work is and will continue to be uploaded to the author's separate public repository, [Tarry-problem-lean-checkpoint-backup](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup). A complete Lean verification of the main theorem is not yet available.
+The [Lean repository](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup) records the AI-assisted verification through ChatGPT Work mode. Human review remains incomplete.
 
-**Paper I · 20 December 2026.** Lean checked both parts of Lemma 4.3 and Theorem 4.1 under three and five explicit published inputs, respectively. The statements agree with the posted manuscript. The [Paper I page](https://jaehwoo.github.io/3-dimensional-Tarry-s-problem/paper-i.html#lean-20261220) describes the different proof used for Theorem 4.1. Proposition 7.1 remains open. The Gauss branch is proved under its stated inputs, but the small-curvature branch still requires a uniform construction of planar null charts (`NullFamilies`). The main theorem (Theorem 1.1) remains open in Lean. [Reports, Lean sources and audit limits](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/tree/65937da00f7e05c7be454d4480e409f38290c509/verification-20261220)
+**Paper I · 26 December 2026.** Lean 4.19.0 checked all three parts of Proposition 7.1 under 19 published hypotheses and both parts of Theorem 1.1 under 20. For $k\ge14$, the cube integral belongs to $L^p$ for finite $p>0$ exactly when $p>\chi_k+3$. The proof includes divergence at equality and the smooth amplitude bound above the threshold. The [real-null construction](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/a5d9bca8e103ea238aae62d7894df0b0051b2040/verification-20261226/proof/RealNullAtlas.lean#L14) supplies the uniform charts required in the earlier reduction.
+
+[Verification report (PDF)](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/a5d9bca8e103ea238aae62d7894df0b0051b2040/verification-20261226/reports/Paper_I_Incidence_and_Main_Verification_20261226.pdf) · [Lean sources and audit](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/tree/a5d9bca8e103ea238aae62d7894df0b0051b2040/verification-20261226) · [Exact hypotheses](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/blob/a5d9bca8e103ea238aae62d7894df0b0051b2040/verification-20261226/evidence/Statements.log#L164-L464) · [Statement correspondence](RESEARCH_INDEX.md#paper-i-on-26-december-2026)
+
+The external results remain explicit assumptions. Independent comparison with the cited results, a clean rebuild of the historical dependencies and final manuscript review remain pending. The [20 December record](https://jaehwoo.github.io/3-dimensional-Tarry-s-problem/paper-i.html#lean-20261220) explains how the checked proof of Theorem 4.1 differs from the posted proof.
 
 On 13 November 2026, fresh Lean builds and declaration audits passed for three complete Paper I statements: parabolic collars (I980–I993), derivative good points and curved strips (I3202–I3218), and the algebraic surface packing cutoff (I3312–I3317). The [Paper I verification page](https://jaehwoo.github.io/3-dimensional-Tarry-s-problem/paper-i.html#lean-verification) gives exact statement and proof lines. The [public checkpoint](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/tree/main/verification-20261113-second-portfolio) includes the Lean sources and verification report.
 
@@ -47,9 +51,9 @@ On 13 November 2026, five complete Paper II lemmas passed fresh Lean builds and 
 
 | Manuscript | PDF | LaTeX source | Manuscript status | Lean status |
 | --- | --- | --- | --- | --- |
-| Paper I (deg >= 14) | [Read](Complete_Affine_Jets_I.pdf) | [Source](Complete_Affine_Jets_I.tex) | Awaits final revision. | [Lemma 4.3 and Theorem 4.1 checked under published inputs](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/tree/65937da00f7e05c7be454d4480e409f38290c509/verification-20261220). Proposition 7.1 and Theorem 1.1 remain open. |
-| Paper II (deg <= 13) | [Read](Complete_Affine_Jets_II.pdf) | [Source](Complete_Affine_Jets_II.tex) | Awaits verification, readability enhancement, and final revision. | Five lemmas verified. Complete verification pending. |
-| Supplement | [Read](Complete_Affine_Jets_Supplement.pdf) | [Source](Complete_Affine_Jets_Supplement.tex) | Awaits verification, readability enhancement, and final revision. | Complete Lean verification pending. |
+| Paper I (deg >= 14) | [Read](Complete_Affine_Jets_I.pdf) | [Source](Complete_Affine_Jets_I.tex) | Awaits final revision. | [Main theorem checked under 20 published hypotheses](https://jaehwoo.github.io/3-dimensional-Tarry-s-problem/paper-i.html#lean-20261226). |
+| Paper II (deg <= 13) | [Read](Complete_Affine_Jets_II.pdf) | [Source](Complete_Affine_Jets_II.tex) | Awaits verification, readability enhancement, and final revision. | [Selected statements and a local step of Theorem 7.29(ii)](https://jaehwoo.github.io/3-dimensional-Tarry-s-problem/paper-ii.html#lean-progress) checked. Main theorem open. |
+| Supplement | [Read](Complete_Affine_Jets_Supplement.pdf) | [Source](Complete_Affine_Jets_Supplement.tex) | Awaits verification, readability enhancement, and final revision. | [Physical reconstruction under its stated inputs](https://jaehwoo.github.io/3-dimensional-Tarry-s-problem/supplement.html#lean-progress). Separate degree-six finite calculation. |
 
 On 21 November 2026, Lean 4.19.0 verified the revised cap and transverse-collar portions of Paper I, Lemmas 3.16–3.18 and Theorem 3.21, and their use in Proposition 6.4 under the stated hypotheses. The audit of 34 public declarations found only `propext`, `Classical.choice`, and `Quot.sound`. [Verification report (PDF)](verification/Paper_I_Collar_Lean_Verification.pdf) · [Lean sources and audit](https://github.com/jaehwoo/Tarry-problem-lean-checkpoint-backup/tree/8bc3781e18bc13ec128e829011d42923fabcd91c/verification-20261121-collar)
 
